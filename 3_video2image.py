@@ -74,16 +74,16 @@ def _save_video(save_dir:str, video_frames:np.ndarray) -> None:
 
 
 if __name__ == "__main__":
-    video_root_dir = "/project/data/tune_data/videos"
-    save_root_dir = "/project/data/tune_data/images"
+    video_root_dir = "/workspace/data/videos_60fps_clip_5"
+    save_root_dir = "/workspace/data/images_60fps_clip_5"
     from glob import glob 
 
-    video_files = sorted(glob(f"{video_root_dir}/**/**/*.mp4", recursive=True))
+    video_files = sorted(glob(f"{video_root_dir}/*.mp4", recursive=True))
 
     for video_file_path in tqdm(video_files, total=len(video_files), desc="Saving video frames"):
         video_frames = _load_video(video_file_path)
 
-        imgs_save_dir = os.path.dirname(video_file_path.replace("videos", "images"))
+        imgs_save_dir = f"{save_root_dir}/{video_file_path.split('/')[-1].split('.')[0]}"
         os.makedirs(imgs_save_dir, exist_ok=True)
         
         save_result = _save_video(imgs_save_dir, video_frames)

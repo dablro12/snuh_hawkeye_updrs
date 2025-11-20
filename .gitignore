@@ -1,0 +1,15 @@
+data/**
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
+*.pywz
+*.pyzw
+*.pyzwz
+reference
+
+
+data 
+
+
