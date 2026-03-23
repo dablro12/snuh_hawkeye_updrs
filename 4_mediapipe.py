@@ -379,7 +379,7 @@ def smooth_landmarks(joint_list, filter_type='moving_average', **filter_params):
             
             # 필터링된 좌표 계산
             filtered_x = _apply_filter(coords_x, filter_type, valid_mask, **filter_params)
-            filtered_y = _apply_filter(coords_y, filter_type, valid_mask, **filter_params)
+            filtered_y = _apply_filter (coords_y, filter_type, valid_mask, **filter_params)
             filtered_z = _apply_filter(coords_z, filter_type, valid_mask, **filter_params)
             filtered_visibility = _apply_filter(coords_visibility, filter_type, valid_mask, **filter_params)
             
